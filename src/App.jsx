@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import ThemeToggle from "./components/ThemeToggle";
+import Footer from "./components/Footer";
+import Chatbot from "./components/Chatbot";
 
 const pages = [
   { id: "home", label: "Home" },
+  { id: "about", label: "About" },
   { id: "services", label: "Services" },
   { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
+  { id: "recommendations", label: "Recommendations" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -75,24 +78,28 @@ const projects = [
     summary:
       "A full-featured e-commerce platform with JWT authentication, product management, cart workflows, checkout interactions, and Render/Vercel deployment.",
     href: "https://e-commerce-1-5umj.onrender.com",
+    codebase: "https://github.com/suadik-error",
   },
   {
     title: "Media Upload Web and Mobile Application",
     stack: ["Node.js", "Express.js", "MongoDB", "React Native", "APK"],
     summary:
       "A secure upload, storage, and sharing system for images and videos, including authentication, MongoDB GridFS storage, and mobile release preparation.",
+    codebase: "https://github.com/suadik-error",
   },
   {
     title: "E-Commerce Mobile App for University Students",
     stack: ["React Native", "Mobile commerce", "Product flows"],
     summary:
       "A campus-focused mobile commerce experience supporting product discovery, ordering, and practical buying and selling workflows for students.",
+    codebase: "https://github.com/suadik-error",
   },
   {
     title: "Social Media Multi-Upload Web System",
     stack: ["Web app", "Dashboard", "Workflow automation"],
     summary:
       "A web dashboard that helps users upload and manage content across multiple social media platforms from one interface.",
+    codebase: "https://github.com/suadik-error",
   },
 ];
 
@@ -232,11 +239,14 @@ export default function App() {
       <main className="page-layout" aria-labelledby="page-title">
         <p className="page-kicker">{activeLabel}</p>
         {activePage === "home" && <HomePage />}
+        {activePage === "about" && <AboutPage />}
         {activePage === "services" && <ServicesPage />}
         {activePage === "projects" && <ProjectsPage />}
-        {activePage === "experience" && <ExperiencePage />}
+        {activePage === "recommendations" && <RecommendationsPage />}
         {activePage === "contact" && <ContactPage />}
       </main>
+
+      <Footer />
     </div>
   );
 }
@@ -355,40 +365,99 @@ function ProjectsPage() {
   );
 }
 
-function ExperiencePage() {
+function AboutPage() {
   return (
     <section className="content-view">
       <div className="section-heading">
-        <p className="eyebrow">Experience</p>
-        <h1 id="page-title">Development, design, and deployment work grounded in real project delivery.</h1>
+        <p className="eyebrow">About me</p>
+        <h1 id="page-title">I blend development, design, and practical problem-solving to build products people can actually use.</h1>
+        <p className="hero-text">
+          I’m Suadik Husseini, a Ghana-based full-stack developer and designer focused on creating responsive web and mobile solutions, clear digital experiences, and dependable technical support for businesses, students, and growing brands.
+        </p>
       </div>
 
-      <div className="timeline">
-        {experience.map((item) => (
-          <article className="timeline-card" key={`${item.role}-${item.company}`}>
-            <div className="timeline-card__meta">
-              <span>{item.period}</span>
-              <strong>{item.company}</strong>
-            </div>
-            <div>
-              <h2>{item.role}</h2>
-              <ul>
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
+      <div className="capability-panel">
+        <div>
+          <p className="eyebrow">Experience</p>
+          <h2>My work background</h2>
+        </div>
+        <div className="timeline">
+          {experience.map((item) => (
+            <article className="timeline-card" key={`${item.role}-${item.company}`}>
+              <div className="timeline-card__meta">
+                <span>{item.period}</span>
+                <strong>{item.company}</strong>
+              </div>
+              <div>
+                <h2>{item.role}</h2>
+                <ul>
+                  {item.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
 
-      <div className="education-grid">
-        {education.map((item) => (
-          <article className="education-card" key={item.title}>
-            <h2>{item.title}</h2>
-            <p>{item.body}</p>
-          </article>
-        ))}
+      <div className="capability-panel">
+        <div>
+          <p className="eyebrow">Education</p>
+          <h2>Training and learning</h2>
+        </div>
+        <div className="education-grid">
+          {education.map((item) => (
+            <article className="education-card" key={item.title}>
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className="capability-panel">
+        <div>
+          <p className="eyebrow">AI assistant</p>
+          <h2>Ask about my bio, experience, skills, projects, and how to reach me.</h2>
+        </div>
+        <Chatbot />
+      </div>
+    </section>
+  );
+}
+
+function RecommendationsPage() {
+  return (
+    <section className="content-view">
+      <div className="section-heading">
+        <p className="eyebrow">Recommendations</p>
+        <h1 id="page-title">Professional endorsements and trusted contact details that support my work.</h1>
+        <p className="hero-text">
+          This section is ready for future recommendations, testimonials, and partner references as your portfolio grows.
+        </p>
+      </div>
+
+      <div className="recommendations-grid">
+        <article className="recommendation-card">
+          <p className="eyebrow">Coming soon</p>
+          <h2>Recommendations</h2>
+          <p className="muted">
+            No Recommendations Yet.</p>
+        </article>
+
+        <article className="recommendation-card recommendation-card--highlight">
+          <p className="eyebrow">Quick access</p>
+          <h2>Contact and portfolio links</h2>
+          <div className="contact-grid">
+            {contactLinks.map((item) => (
+              <a className="contact-link" href={item.href} target={item.label === "Email" || item.label === "Phone" ? undefined : "_blank"} rel={item.label === "Email" || item.label === "Phone" ? undefined : "noreferrer"} key={item.label}>
+                <span>{item.label}</span>
+                <strong>{item.value}</strong>
+              </a>
+            ))}
+          </div>
+        </article>
       </div>
     </section>
   );

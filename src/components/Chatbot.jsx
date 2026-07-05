@@ -153,11 +153,15 @@ export default function Chatbot() {
 
   return (
     <section className="utility-card utility-card--chat">
-      <p className="eyebrow">Portfolio assistant</p>
-      <h2>Ask about experience, projects, strengths, education, or how to reach Suadik.</h2>
+      <div className="utility-card__header">
+        <div>
+          <p className="eyebrow">Portfolio assistant</p>
+          <h2>Ask about experience, projects, strengths, education, or how to reach Suadik.</h2>
+        </div>
+        <span className="utility-card__badge">AI</span>
+      </div>
       <p className="muted">
-        The replies are now written to sound more natural, professional, and
-        aligned with your portfolio profile.
+        The replies are written to sound natural, professional, and aligned with your portfolio profile.
       </p>
 
       <div className="chat-preview" aria-live="polite">

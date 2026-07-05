@@ -19,7 +19,19 @@ export default function Project({ projects }) {
               ))}
             </ul>
 
-            <a href={project.href}>View details</a>
+            <div className="project-card__actions">
+              {project.href && (
+                <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
+                  View details
+                </a>
+              )}
+
+              {project.codebase && (
+                <a className="text-link text-link--secondary" href={project.codebase} target="_blank" rel="noreferrer">
+                  View codebase
+                </a>
+              )}
+            </div>
           </article>
         ))}
       </div>
