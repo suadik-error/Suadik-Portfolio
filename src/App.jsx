@@ -7,6 +7,7 @@ import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
 import SuadTechHome from "./components/SuadTechHome";
 import ProjectArtwork from "./components/ProjectArtwork";
+import { useScrollMotion } from "./useScrollMotion";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
 const MAX_UPLOAD_BYTES = 45 * 1024 * 1024;
@@ -322,6 +323,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [activePage]);
 
+  const { contentRef, progressRef } = useScrollMotion(activePage);
+
   return (
     <div className="app-shell suadtech">
       <header className="studio-header" onKeyDown={(event) => {
@@ -367,9 +370,10 @@ export default function App() {
             </button>
           </div>
         </div>
+        <div className="studio-scroll-progress" ref={progressRef} aria-hidden="true" />
       </header>
 
-      <main className={activePage === "home" ? "studio-home" : "page-layout"} aria-labelledby="page-title">
+      <main ref={contentRef} className={activePage === "home" ? "studio-home" : "page-layout"} aria-labelledby="page-title">
         {activePage === "home" && <SuadTechHome projects={projects} />}
         {activePage === "about" && <AboutPage />}
         {activePage === "services" && <ServicesPage />}

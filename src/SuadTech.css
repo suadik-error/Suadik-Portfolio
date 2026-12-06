@@ -40,6 +40,16 @@
   gap: 0.5rem 1rem;
 }
 
+.studio-scroll-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--accent-strong);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
 .studio-brand,
 .studio-header__controls,
 .studio-nav__link {
@@ -540,8 +550,8 @@
 
 @keyframes studio-scroll-reveal {
   from {
-    opacity: 0.6;
-    transform: translateY(0.85rem);
+    opacity: 0.52;
+    transform: translateY(1.1rem);
   }
 }
 
@@ -595,22 +605,22 @@
     }
   }
 
-  @supports (animation-timeline: view()) {
-    :is(.studio-work__item, .suadtech .project-card, .studio-capability) {
-      animation: studio-scroll-reveal 1s var(--studio-ease-out) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 80%;
-    }
+  .is-scroll-revealed {
+    animation: studio-scroll-reveal 620ms var(--studio-ease-out);
+  }
 
-    :is(.studio-work__item, .suadtech .project-card):focus-within {
-      animation: none;
-    }
+  .is-scroll-revealed:focus-within {
+    animation: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .studio-scroll-progress {
+    display: none;
   }
 
   .suadtech :is(.content-view, .contact-view) {
