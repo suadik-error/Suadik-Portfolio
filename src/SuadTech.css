@@ -15,6 +15,7 @@
   --studio-width: 74rem;
   --studio-action: #b43a2c;
   --studio-action-hover: #982d22;
+  --studio-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   background: var(--bg);
 }
 
@@ -127,6 +128,7 @@
 .studio-hero {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   color: #fff;
   background: #091117;
 }
@@ -516,7 +518,101 @@
   }
 }
 
+@keyframes studio-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.7rem);
+  }
+}
+
+@keyframes studio-hero-image {
+  from {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes studio-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
+@keyframes studio-scroll-reveal {
+  from {
+    opacity: 0.6;
+    transform: translateY(0.85rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-hero__copy > *,
+  .studio-work .studio-section__heading {
+    animation: studio-enter 560ms var(--studio-ease-out) backwards;
+  }
+
+  .studio-hero__copy h1 {
+    animation-delay: 75ms;
+  }
+
+  .studio-hero__line {
+    animation-delay: 150ms;
+  }
+
+  .studio-hero::before {
+    animation: studio-hero-image 950ms var(--studio-ease-out);
+  }
+
+  .studio-work .studio-section__heading {
+    animation-delay: 190ms;
+  }
+
+  .suadtech :is(.button, .studio-nav__link, .studio-menu-toggle, .studio-theme-toggle) {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms var(--studio-ease-out);
+  }
+
+  .suadtech :is(.button, .studio-menu-toggle, .studio-theme-toggle):active {
+    transform: scale(0.97);
+  }
+
+  .project-artwork:not(.project-artwork--logo) img {
+    transition: transform 460ms var(--studio-ease-out);
+  }
+
+  :is(.studio-work__item, .suadtech .project-card):focus-within .project-artwork:not(.project-artwork--logo) img {
+    transform: scale(1.045);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.studio-work__item, .suadtech .project-card):hover .project-artwork:not(.project-artwork--logo) img {
+      transform: scale(1.045);
+    }
+  }
+
+  @media (width < 56rem) {
+    .studio-nav.is-open {
+      animation: studio-menu-enter 230ms var(--studio-ease-out);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    :is(.studio-work__item, .suadtech .project-card, .studio-capability) {
+      animation: studio-scroll-reveal 1s var(--studio-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    :is(.studio-work__item, .suadtech .project-card):focus-within {
+      animation: none;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .suadtech :is(.content-view, .contact-view) {
     animation: none;
   }
