@@ -309,6 +309,7 @@ function buildCommands(project) {
 
 function getProjectEnv(project) {
   const env = { ...process.env };
+  delete env.DASHBOARD_OWNER_KEY;
   const mongoUri = project.mongoUri || process.env.MONGO_URI || process.env.MONGODB_URI || '';
 
   if (mongoUri) {

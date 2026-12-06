@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Code2, LayoutDashboard, Menu, X } from "lucide-react";
+import { Code2, Menu, X } from "lucide-react";
 import "./App.css";
 import "./SuadTech.css";
 import ThemeToggle from "./components/ThemeToggle";
@@ -153,6 +153,11 @@ const projects = [
   },
   {
     title: "Media Upload Web and Mobile Application",
+    artwork: {
+      src: "/project-media-upload.jpg",
+      alt: "Illustrated media library and upload progress on a laptop",
+      isIllustration: true,
+    },
     stack: ["Node.js", "Express.js", "MongoDB", "React Native", "APK"],
     summary:
       "A system for uploading, storing, and sharing photos and videos. Users sign in to manage their uploads, and the backend stores media in MongoDB GridFS.",
@@ -171,12 +176,22 @@ const projects = [
   },
   {
     title: "Social Media Multi-Upload Web System",
+    artwork: {
+      src: "/project-social-publishing.jpg",
+      alt: "Illustrated publishing calendar and queued posts on a laptop",
+      isIllustration: true,
+    },
     stack: ["Web app", "Dashboard", "Workflow automation"],
     summary:
       "A dashboard for uploading and managing content across multiple social platforms from one place. I contributed to the project during my internship at Kredibble IT Limited.",
   },
   {
     title: "Ashaiman Hostels Website",
+    artwork: {
+      src: "/project-ashaiman-hostels.jpg",
+      alt: "Illustration of a hostel room with beds and work desks",
+      isIllustration: true,
+    },
     stack: ["HTML", "CSS", "JavaScript"],
     summary:
       "A hostel website where visitors can compare room types, view the facilities, and fill out a booking request. It also explains how to pay by bank transfer, mobile money, or at the office.",
@@ -184,6 +199,11 @@ const projects = [
   },
   {
     title: "SuadTech Portfolio",
+    artwork: {
+      src: "/project-suadtech-portfolio.jpg",
+      alt: "Illustrated portfolio with project entries on a laptop",
+      isIllustration: true,
+    },
     stack: ["React", "Vite", "Express"],
     summary:
       "My studio website brings together project descriptions, service details, and contact information. It includes a local dashboard for uploading and reviewing project codebases.",
@@ -191,6 +211,11 @@ const projects = [
   },
   {
     title: "BusiMeans Interns Website",
+    artwork: {
+      src: "/project-busimeans.jpg",
+      alt: "Illustrated business website with service listings on a monitor",
+      isIllustration: true,
+    },
     stack: ["HTML", "CSS"],
     summary:
       "A team-built business website with home, about, services, and contact pages. I contributed image assets to the project.",
@@ -198,6 +223,11 @@ const projects = [
   },
   {
     title: "Global Opportunities",
+    artwork: {
+      src: "/project-global-opportunities.jpg",
+      alt: "Illustrated mobile account screen and laptop admin dashboard",
+      isIllustration: true,
+    },
     stack: ["Expo", "Next.js", "Express", "Prisma"],
     summary:
       "A team project with a mobile app, an admin website, and an API. My contributions included changes to mobile sign-in and registration screens and the app's API integration.",
@@ -270,36 +300,10 @@ export default function App() {
   const [theme, setTheme] = useState("light");
   const [activePage, setActivePage] = useState(getInitialPage);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [dashboardProjects, setDashboardProjects] = useState([]);
-  const [dashboardError, setDashboardError] = useState("");
-
-  const fetchDashboardProjects = useCallback(async () => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/projects`);
-
-      if (!response.ok) {
-        throw new Error("Project dashboard is not available yet.");
-      }
-
-      const data = await response.json();
-      setDashboardProjects(data.projects || []);
-      setDashboardError("");
-    } catch (error) {
-      setDashboardError(
-        `${error.message} Enable the local runner in server/.env and start it with npm run server.`
-      );
-    }
-  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
-
-  useEffect(() => {
-    if (activePage === "projects" || activePage === "dashboard") {
-      fetchDashboardProjects();
-    }
-  }, [activePage, fetchDashboardProjects]);
 
   useEffect(() => {
     const handleLocationChange = () => {
@@ -318,29 +322,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [activePage]);
 
-  const navigateTo = (pageId) => {
-    setActivePage(pageId);
-    setMobileMenuOpen(false);
-    window.history.pushState(null, "", `#${pageId}`);
-  };
-
-  const runProjectAction = useCallback(
-    async (projectId, action) => {
-      const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/${action}`, {
-        method: "POST",
-      });
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || `Could not ${action} project.`);
-      }
-
-      await fetchDashboardProjects();
-      return data;
-    },
-    [fetchDashboardProjects]
-  );
-
   return (
     <div className="app-shell suadtech">
       <header className="studio-header" onKeyDown={(event) => {
@@ -356,7 +337,7 @@ export default function App() {
           </a>
 
           <nav className={mobileMenuOpen ? "studio-nav is-open" : "studio-nav"} id="studio-nav" aria-label="Main navigation">
-            {pages.filter((page) => page.id !== "recommendations").map((page) => (
+            {pages.filter((page) => page.id !== "recommendations" && page.id !== "dashboard").map((page) => (
               <a
                 className={`studio-nav__link studio-nav__link--${page.id}`}
                 key={page.id}
@@ -364,7 +345,6 @@ export default function App() {
                 onClick={() => setMobileMenuOpen(false)}
                 aria-current={page.id === activePage ? "page" : undefined}
               >
-                {page.id === "dashboard" && <LayoutDashboard size={17} aria-hidden="true" />}
                 {page.label}
               </a>
             ))}
@@ -393,22 +373,8 @@ export default function App() {
         {activePage === "home" && <SuadTechHome projects={projects} />}
         {activePage === "about" && <AboutPage />}
         {activePage === "services" && <ServicesPage />}
-        {activePage === "projects" && (
-          <ProjectsPage
-            dashboardError={dashboardError}
-            dashboardProjects={dashboardProjects}
-            onNavigate={navigateTo}
-            onProjectAction={runProjectAction}
-          />
-        )}
-        {activePage === "dashboard" && (
-          <DashboardPage
-            dashboardError={dashboardError}
-            onProjectAction={runProjectAction}
-            onRefreshProjects={fetchDashboardProjects}
-            projects={dashboardProjects}
-          />
-        )}
+        {activePage === "projects" && <ProjectsPage />}
+        {activePage === "dashboard" && <DashboardAccess />}
         {activePage === "recommendations" && <RecommendationsPage />}
         {activePage === "contact" && <ContactPage />}
       </main>
@@ -458,17 +424,7 @@ function ServicesPage() {
   );
 }
 
-function ProjectsPage({ dashboardError, dashboardProjects, onNavigate, onProjectAction }) {
-  const runnableProjects = dashboardProjects.map((project) => ({
-    ...project,
-    summary: project.summary || "Uploaded local project ready for client review.",
-    stack: project.stack?.length ? project.stack : [project.projectType || "Local project"],
-    href: project.liveUrl,
-    codebase: project.codebaseUrl,
-    isRunnable: true,
-  }));
-  const visibleProjects = [...runnableProjects, ...projects];
-
+function ProjectsPage() {
   return (
     <section className="content-view">
       <div className="section-heading">
@@ -476,21 +432,9 @@ function ProjectsPage({ dashboardError, dashboardProjects, onNavigate, onProject
         <h1 id="page-title">SuadTech projects</h1>
       </div>
 
-      <div className="project-review-strip">
-        <div>
-          <p className="eyebrow">Local runner</p>
-          <h2>{dashboardProjects.length} uploaded project{dashboardProjects.length === 1 ? "" : "s"}</h2>
-        </div>
-        <button className="button button--primary" type="button" onClick={() => onNavigate("dashboard")}>
-          Open Dashboard
-        </button>
-      </div>
-
-      {dashboardError && <p className="notice-text">{dashboardError}</p>}
-
       <div className="project-list">
-        {visibleProjects.map((project) => (
-          <article className="project-card" key={project.id ?? project.title}>
+        {projects.map((project) => (
+          <article className="project-card" key={project.title}>
             <ProjectArtwork artwork={project.artwork} />
             <div>
               <h2>{project.title}</h2>
@@ -501,13 +445,7 @@ function ProjectsPage({ dashboardError, dashboardProjects, onNavigate, onProject
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            {project.runtime && (
-              <p className="project-status">
-                Status: <strong>{project.runtime.status}</strong>
-                {project.hasMongoUri ? " | MongoDB configured" : ""}
-              </p>
-            )}
-            <div className="project-card__actions">
+            {(project.href || project.codebase) && <div className="project-card__actions">
               {project.href && (
                 <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
                   Open live project
@@ -518,23 +456,7 @@ function ProjectsPage({ dashboardError, dashboardProjects, onNavigate, onProject
                   View codebase
                 </a>
               )}
-              {project.isRunnable && (
-                <>
-                  <button
-                    className="text-button"
-                    type="button"
-                    onClick={() => onProjectAction(project.id, "start")}
-                  >
-                    Run locally
-                  </button>
-                  {project.reviewUrl && (
-                    <a className="text-link" href={project.reviewUrl} target="_blank" rel="noreferrer">
-                      Review app
-                    </a>
-                  )}
-                </>
-              )}
-            </div>
+            </div>}
           </article>
         ))}
       </div>
@@ -542,7 +464,90 @@ function ProjectsPage({ dashboardError, dashboardProjects, onNavigate, onProject
   );
 }
 
-function DashboardPage({ dashboardError, onProjectAction, onRefreshProjects, projects }) {
+async function requestDashboard(ownerKey, resource = "", options = {}) {
+  const api = new URL(API_BASE_URL);
+  if (api.protocol !== "http:" || !["127.0.0.1", "localhost"].includes(api.hostname)) {
+    throw new Error("Open the local SuadTech preview to use the dashboard.");
+  }
+  const headers = new Headers(options.headers);
+  headers.set("Authorization", `Bearer ${ownerKey}`);
+  let response;
+  try {
+    response = await fetch(new URL(`/api/projects${resource}`, api), { ...options, headers, redirect: "error" });
+  } catch {
+    throw new Error("Could not reach the local dashboard server.");
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw Object.assign(new Error(data.message || "Dashboard request failed."), { status: response.status });
+  }
+  return data;
+}
+
+function DashboardAccess() {
+  const [keyInput, setKeyInput] = useState("");
+  const [session, setSession] = useState(null);
+  const [error, setError] = useState("");
+  const [signingIn, setSigningIn] = useState(false);
+
+  const signIn = async (event) => {
+    event.preventDefault();
+    const ownerKey = keyInput.trim();
+    setKeyInput("");
+    setError("");
+    setSigningIn(true);
+    try {
+      const { projects } = await requestDashboard(ownerKey);
+      if (!Array.isArray(projects)) {
+        throw new Error("The dashboard API returned an unexpected response.");
+      }
+      setSession({ ownerKey, projects });
+    } catch (error) {
+      setError(error.status === 401 ? "That access key did not match." : error.message);
+    } finally {
+      setSigningIn(false);
+    }
+  };
+
+  const dashboardRequest = useCallback(async (resource, options) => {
+    try {
+      return await requestDashboard(session.ownerKey, resource, options);
+    } catch (error) {
+      if (error.status === 401 || error.status === 403 || error.status === 503) {
+        setSession(null);
+        setError(error.message);
+      }
+      throw error;
+    }
+  }, [session]);
+
+  if (session) {
+    return <DashboardPage dashboardRequest={dashboardRequest} initialProjects={session.projects} onSignOut={() => setSession(null)} />;
+  }
+
+  const isLocalPreview = /^http:\/\/(?:localhost|127\.0\.0\.1):517[3-9]$/.test(window.location.origin);
+
+  return (
+    <section className="content-view dashboard-access">
+      <div className="section-heading">
+        <h1 id="page-title">Owner dashboard</h1>
+      </div>
+      {isLocalPreview ? <form className="dashboard-form" onSubmit={signIn}>
+        <label className="form-field">
+          <span>Owner access key</span>
+          <input type="password" value={keyInput} onChange={(event) => setKeyInput(event.target.value)} autoComplete="current-password" required />
+        </label>
+        {error && <p className="notice-text" role="alert">{error}</p>}
+        <div className="dashboard-actions">
+          <button className="button button--primary" type="submit" disabled={signingIn}>Sign in</button>
+        </div>
+      </form> : <p className="notice-text">The owner dashboard is available on the local SuadTech preview.</p>}
+    </section>
+  );
+}
+
+function DashboardPage({ dashboardRequest, initialProjects, onSignOut }) {
+  const [projects, setProjects] = useState(initialProjects);
   const [form, setForm] = useState(() => createEmptyProjectForm());
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [activeProjectId, setActiveProjectId] = useState("");
@@ -560,18 +565,13 @@ function DashboardPage({ dashboardError, onProjectAction, onRefreshProjects, pro
       return;
     }
 
-    const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}`);
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Could not load project details.");
-    }
+    const data = await dashboardRequest(`/${encodeURIComponent(projectId)}`);
 
     setProjectDetails((currentDetails) => ({
       ...currentDetails,
       [projectId]: data,
     }));
-  }, []);
+  }, [dashboardRequest]);
 
   useEffect(() => {
     if (!activeProjectId && projects.length > 0) {
@@ -610,7 +610,8 @@ function DashboardPage({ dashboardError, onProjectAction, onRefreshProjects, pro
   };
 
   const refreshAfterChange = async (projectId = activeProjectId) => {
-    await onRefreshProjects();
+    const data = await dashboardRequest();
+    setProjects(data.projects);
     if (projectId) {
       await loadProjectDetail(projectId);
     }
@@ -622,16 +623,11 @@ function DashboardPage({ dashboardError, onProjectAction, onRefreshProjects, pro
     setMessage("");
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/projects`, {
+      const data = await dashboardRequest("", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Could not save project.");
-      }
 
       setActiveProjectId(data.project.id);
       setMessage("Project saved. You can install dependencies or run it for review.");
@@ -678,7 +674,7 @@ function DashboardPage({ dashboardError, onProjectAction, onRefreshProjects, pro
         throw new Error("Choose a project folder with source files under the upload size limit.");
       }
 
-      const response = await fetch(`${API_BASE_URL}/api/projects/upload`, {
+      const data = await dashboardRequest("/upload", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -686,11 +682,6 @@ function DashboardPage({ dashboardError, onProjectAction, onRefreshProjects, pro
           files: uploadFiles,
         }),
       });
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Could not upload project.");
-      }
 
       setActiveProjectId(data.project.id);
       setSelectedFiles([]);
@@ -712,7 +703,7 @@ function DashboardPage({ dashboardError, onProjectAction, onRefreshProjects, pro
     setMessage("");
 
     try {
-      await onProjectAction(projectId, action);
+      await dashboardRequest(`/${encodeURIComponent(projectId)}/${action}`, { method: "POST" });
       const labels = {
         install: "Dependency install finished.",
         start: "Project runner started.",
@@ -729,12 +720,14 @@ function DashboardPage({ dashboardError, onProjectAction, onRefreshProjects, pro
 
   return (
     <section className="content-view dashboard-view">
-      <div className="section-heading">
-        <p className="eyebrow">Upload dashboard</p>
-        <h1 id="page-title">Project dashboard</h1>
+      <div className="studio-section__heading">
+        <div className="section-heading">
+          <p className="eyebrow">Upload dashboard</p>
+          <h1 id="page-title">Project dashboard</h1>
+        </div>
+        <button className="button button--secondary" type="button" onClick={onSignOut}>Sign out</button>
       </div>
 
-      {dashboardError && <p className="notice-text">{dashboardError}</p>}
       {message && <p className="notice-text notice-text--strong">{message}</p>}
 
       <div className="dashboard-grid">

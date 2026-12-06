@@ -1,4 +1,5 @@
 const path = require("node:path")
+const { createHash, timingSafeEqual } = require("node:crypto")
 
 require("dotenv").config({ path: path.join(__dirname, ".env") })
 
@@ -21,6 +22,9 @@ upsertProject,
 const app = express()
 const localRunnerEnabled = process.env.ENABLE_LOCAL_PROJECT_RUNNER === "true"
 const localFrontend = /^http:\/\/(?:localhost|127\.0\.0\.1):517[3-9]$/
+const ownerKey = process.env.DASHBOARD_OWNER_KEY || ""
+const hashKey = (value) => createHash("sha256").update(value).digest()
+const ownerKeyHash = /^[a-f0-9]{64}$/.test(ownerKey) ? hashKey(ownerKey) : null
 
 app.use("/api/projects", (req, res, next) => {
   if (!localRunnerEnabled) {
@@ -34,7 +38,19 @@ app.use("/api/projects", (req, res, next) => {
   }
 
   next()
-}, cors({ origin: localFrontend }), express.json({ limit: "80mb" }))
+}, cors({ origin: localFrontend }), (req, res, next) => {
+  res.set("Cache-Control", "no-store")
+  if (!ownerKeyHash) {
+    return res.status(503).json({ message: "Dashboard owner access is not configured." })
+  }
+
+  const suppliedKey = /^Bearer ([a-f0-9]{64})$/.exec(req.get("authorization") || "")?.[1]
+  if (!suppliedKey || !timingSafeEqual(hashKey(suppliedKey), ownerKeyHash)) {
+    return res.status(401).json({ message: "Enter your dashboard owner access key." })
+  }
+
+  next()
+}, express.json({ limit: "80mb" }))
 
 app.use("/contact", cors(), express.json())
 

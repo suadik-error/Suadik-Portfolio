@@ -64,13 +64,18 @@ Run the backend from the project root in a second terminal:
 npm run server
 ```
 
-To enable the project dashboard, set `ENABLE_LOCAL_PROJECT_RUNNER=true` in
-`server/.env` and restart the backend. When enabled, the backend listens only on
-`127.0.0.1`. Open:
+For the owner dashboard, set `ENABLE_LOCAL_PROJECT_RUNNER=true` and
+`DASHBOARD_OWNER_KEY` in the ignored `server/.env` file. Generate a unique key
+with `node -p "require('node:crypto').randomBytes(32).toString('hex')"` and restart
+the backend. The runner only listens on `127.0.0.1`. Open the local dashboard and
+enter the key to sign in:
 
 ```text
 http://127.0.0.1:5173/#dashboard
 ```
+
+The browser keeps the key in memory until sign-out or a page reload. The public
+Projects page shows the portfolio catalog and its demo links.
 
 The dashboard can register a local codebase path or upload a clean source folder. For MERN
 projects, add your MongoDB connection string in `server/.env` as `MONGO_URI`, or paste it

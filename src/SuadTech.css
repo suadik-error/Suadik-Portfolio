@@ -119,6 +119,11 @@
   min-width: 0;
 }
 
+.dashboard-access {
+  max-width: 29rem;
+  margin-inline: auto;
+}
+
 .studio-hero {
   position: relative;
   isolation: isolate;
