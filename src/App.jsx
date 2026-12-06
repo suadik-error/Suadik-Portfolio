@@ -62,8 +62,20 @@ const services = [
   {
     title: "Full-stack web development",
     summary:
-      "Responsive React and Next.js interfaces backed by Node.js, Express, REST APIs, and database-driven workflows.",
-    details: ["React / Next.js", "Node.js / Express", "MongoDB / PostgreSQL"],
+      "Responsive React and Next.js applications with typed interfaces, validated forms, and APIs backed by MongoDB or PostgreSQL.",
+    details: ["React / Next.js", "TypeScript", "Node.js / NestJS"],
+  },
+  {
+    title: "System design and APIs",
+    summary:
+      "Design application modules, data models, API contracts, and access controls for new products or existing codebases. Verify key workflows with integration tests.",
+    details: ["Modular architecture", "REST / OpenAPI", "Authentication / RBAC"],
+  },
+  {
+    title: "Real-time applications",
+    summary:
+      "Build messaging, live updates, screen sharing, and streaming workflows. Design for who can join, how access changes, and what happens when users disconnect.",
+    details: ["WebSockets", "Socket.IO", "WebRTC"],
   },
   {
     title: "Mobile application support",
@@ -92,27 +104,35 @@ const services = [
   {
     title: "Hosting and deployment",
     summary:
-      "Deployment workflows across Vercel, Render, Netlify, GitHub Pages, and CI/CD pipelines for smoother releases.",
-    details: ["Vercel", "Render", "CI/CD"],
+      "Prepare applications for deployment with repeatable builds, environment configuration, automated checks, and deployment documentation.",
+    details: ["Docker / Compose", "GitHub Actions", "Vercel / Render"],
   },
 ];
 
 const skillGroups = [
   {
     title: "Frontend",
-    items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+    items: ["React", "Next.js App Router", "TypeScript", "Tailwind CSS", "TanStack Query", "Redux Toolkit", "React Hook Form", "Zod"],
   },
   {
     title: "Backend",
-    items: ["Node.js", "Express.js", "RESTful APIs", "Authentication", "Server-side development"],
+    items: ["Node.js", "NestJS", "Express", "REST APIs", "gRPC", "OpenAPI"],
   },
   {
-    title: "Database",
-    items: ["MongoDB", "PostgreSQL", "Prisma", "MongoDB GridFS"],
+    title: "Data and storage",
+    items: ["PostgreSQL", "MongoDB", "Redis", "Mongoose", "TypeORM", "Prisma", "AWS S3", "Cloudflare R2"],
   },
   {
-    title: "Tools",
-    items: ["Git", "GitHub", "npm", "Postman", "VS Code", "CI/CD pipelines"],
+    title: "Architecture and access",
+    items: ["Modular applications", "Event-driven design", "OAuth 2.0", "OpenID Connect", "Session management", "Role-based permissions"],
+  },
+  {
+    title: "Real-time systems",
+    items: ["WebSockets", "Socket.IO", "WebRTC", "Live messaging", "Screen sharing", "Streaming"],
+  },
+  {
+    title: "Testing and delivery",
+    items: ["Integration testing", "Jest", "Postman", "Git", "Docker", "GitHub Actions", "Technical documentation"],
   },
 ];
 
@@ -1045,8 +1065,19 @@ function AboutPage() {
         <p className="eyebrow">About me</p>
         <h1 id="page-title">About SuadTech</h1>
         <p className="hero-text">
-          I’m Suadik Husseini, a Ghana-based full-stack developer and designer focused on creating responsive web and mobile solutions, clear digital experiences, and dependable technical support for businesses, students, and growing brands.
+          I am Suadik Husseini, a mid-level full-stack developer and designer based in Ghana. I build web and mobile applications, from responsive interfaces to APIs, data models, and real-time features.
         </p>
+      </div>
+
+      <div className="capability-panel">
+        <div>
+          <p className="eyebrow">Engineering</p>
+          <h2>How I design systems</h2>
+        </div>
+        <div className="engineering-approach">
+          <p>For new applications, I turn requirements into modules and define how they share data, expose APIs, and enforce permissions. In an existing codebase, I trace routes, shared layouts, APIs, and the build before changing a workflow.</p>
+          <p>For live features such as messaging, screen sharing, and gameplay streaming, I work through how users connect, how access is granted or revoked, and what happens when a connection drops. I use integration tests to check key workflows as the application grows.</p>
+        </div>
       </div>
 
       <div className="capability-panel">
@@ -1143,7 +1174,7 @@ function ContactPage() {
         <p className="eyebrow">Contact</p>
         <h1 id="page-title">Contact SuadTech</h1>
         <p className="muted">
-          Tell me about the website, app, or design you have in mind.
+          I work remotely on individual projects and with full-stack teams. Tell me about the application or system you are building.
         </p>
       </div>
 

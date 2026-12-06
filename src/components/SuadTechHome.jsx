@@ -1,20 +1,20 @@
-import { Globe2, Layers3, Smartphone } from "lucide-react";
+import { Globe2, Layers3, Radio } from "lucide-react";
 import ProjectArtwork from "./ProjectArtwork";
 
 const focusAreas = [
   {
-    title: "Web development",
-    description: "Responsive websites, full-stack applications, and dashboards backed by reliable APIs.",
+    title: "Web and mobile development",
+    description: "Responsive React and Next.js applications, React Native apps, and typed APIs.",
     Icon: Globe2,
   },
   {
-    title: "Mobile development",
-    description: "React Native apps and Android release support for products people use on the go.",
-    Icon: Smartphone,
+    title: "Real-time applications",
+    description: "Messaging, live dashboards, screen sharing, and streaming with Socket.IO and WebRTC.",
+    Icon: Radio,
   },
   {
-    title: "Design & deployment",
-    description: "Digital design, deployment, and practical setup support to get your project live.",
+    title: "Architecture & delivery",
+    description: "Modular systems, data modeling, permissions, integration tests, and deployment.",
     Icon: Layers3,
   },
 ];
@@ -27,7 +27,7 @@ export default function SuadTechHome({ projects }) {
           <div className="studio-hero__copy">
             <p className="studio-kicker">Independent digital studio in Ghana</p>
             <h1 id="page-title">SuadTech</h1>
-            <p className="studio-hero__line">Custom websites, mobile apps, and tools built for real workflows.</p>
+            <p className="studio-hero__line">Full-stack web and mobile development, system design, and real-time applications.</p>
           </div>
         </div>
       </section>
@@ -91,8 +91,8 @@ export default function SuadTechHome({ projects }) {
           <p className="studio-kicker">About SuadTech</p>
           <h2 id="studio-founder-title">Meet Suadik Husseini</h2>
           <p>
-            I am the developer and designer behind SuadTech. I work across web development, mobile apps,
-            and graphic design, from the first prototype through deployment.
+            I am a mid-level full-stack developer based in Ghana. I design and build new applications and
+            extend existing codebases, from the user interface and API to testing and deployment.
           </p>
           <div className="studio-founder__links">
             <a className="studio-link" href="#about">About Suadik</a>

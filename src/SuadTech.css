@@ -361,6 +361,16 @@
   margin-top: 0.9rem;
 }
 
+.engineering-approach p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+.engineering-approach p + p {
+  margin-top: 0.75rem;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

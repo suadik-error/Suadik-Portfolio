@@ -4,37 +4,37 @@ const profile = {
   name: "Suadik Husseini",
   location: "Ghana",
   phone: "+233 257 936 341",
-  email: "suadikhussein2323@email.com",
+  email: "suadikhussein2323@gmail.com",
   github: "github.com/suadik-error",
-  portfolio: "suadikportfolio.com",
   summary:
-    "Suadik Husseini is a motivated Computer Science student and full-stack web developer with practical MERN stack experience. He currently works at Intime Innovation Enterprise as a Web Developer and Graphic Designer, contributing to web solutions and digital design work.",
+    "Suadik Husseini is a mid-level full-stack developer based in Ghana. His work spans web and mobile development, system design, and real-time applications.",
   skills: {
     frontend: [
-      "HTML5",
-      "CSS3",
-      "JavaScript (ES6+)",
+      "TypeScript",
       "React",
+      "Next.js App Router",
       "Tailwind CSS",
-      "Responsive Web Design",
+      "TanStack Query",
+      "React Hook Form",
     ],
-    backend: ["Node.js", "Express.js", "REST API Development"],
-    database: ["MongoDB"],
-    tools: ["Git", "GitHub", "VS Code", "Postman", "npm"],
+    backend: ["Node.js", "NestJS", "Express", "REST APIs", "OpenAPI"],
+    database: ["PostgreSQL", "MongoDB", "Redis"],
+    tools: ["Git", "Docker", "GitHub Actions", "Jest", "Postman"],
     other: [
-      "Graphic Design",
-      "UI/UX Design",
-      "Problem Solving",
-      "Team Collaboration",
+      "integration testing",
+      "technical documentation",
     ],
   },
   experience:
-    "Suadik has worked as a Web Developer and Graphic Designer at Intime Innovation Enterprise in Ghana since 2022. His responsibilities include designing responsive websites, building frontend interfaces with React and modern CSS, developing backend systems with Node.js and Express, integrating MongoDB for dynamic content, and supporting client-facing branding work.",
+    "Suadik has worked as a web developer and graphic designer at Intime Innovation Enterprise since 2022. He also contributed to a campus marketplace and a social publishing dashboard at Kredibble IT Limited.",
+  architecture:
+    "Suadik defines application modules, data models, and API contracts, then designs authentication and role-based permissions. For real-time features, he considers who can join, how access is revoked, and how users recover from disconnects. He verifies key workflows with integration tests.",
   education:
-    "He is currently pursuing a Diploma in Computer Science at SIDEP Institute in Ghana, starting in April 2025. His coursework includes Web Development, Database Systems, and Software Development.",
+    "Suadik earned a Diploma in Computer Science from Paragon Executive Institute and completed full-stack web development training with SPtech Coders Academy.",
   projects: [
-    "an Online Shopping and Delivery Platform built with React, Node.js, Express, and MongoDB, featuring authentication, product uploads, shopping cart flow, checkout, and backend APIs",
-    "a Media Upload Web Application built with Node.js, Express, and MongoDB, including registration, login, media uploads, and server-side file handling",
+    "PlayArena, a gaming competition platform with leagues and real-time chat",
+    "AI Class, a learning backend for documents, assignments, and live quizzes",
+    "BexieMart, a campus marketplace mobile app",
   ],
   certifications: [
     "Full-Stack Web Development (MERN Stack)",
@@ -51,6 +51,7 @@ const profile = {
 const quickPrompts = [
   "Tell me about Suadik",
   "What skills does he have?",
+  "How does he design systems?",
   "Show work experience",
   "List projects",
   "How can I contact him?",
@@ -67,7 +68,11 @@ function buildReply(input) {
     message.includes("email") ||
     message.includes("phone")
   ) {
-    return `You can reach ${profile.name} in ${profile.location} by phone at ${profile.phone}, by email at ${profile.email}, on GitHub at ${profile.github}, or through ${profile.portfolio}. He is open to internship, junior developer, and selected freelance opportunities.`;
+    return `You can reach ${profile.name} in ${profile.location} by phone at ${profile.phone}, by email at ${profile.email}, or on GitHub at ${profile.github}. He can work remotely on individual projects or with a full-stack team.`;
+  }
+
+  if (/architect|design systems?|system design|websocket|real.time|permission/.test(message)) {
+    return profile.architecture;
   }
 
   if (
@@ -87,9 +92,7 @@ function buildReply(input) {
   }
 
   if (message.includes("project")) {
-    return `Featured projects include ${profile.projects.join(
-      " and "
-    )}. These projects reflect his ability to work across both frontend and backend concerns in practical web applications.`;
+    return `Featured projects include ${profile.projects.join("; ")}. The Projects page has the full catalog.`;
   }
 
   if (
