@@ -1,4 +1,4 @@
-import { Braces, Globe2, Layers3, Smartphone } from "lucide-react";
+import { Globe2, Layers3, Smartphone } from "lucide-react";
 
 const focusAreas = [
   {
@@ -26,12 +26,42 @@ export default function SuadTechHome({ projects }) {
           <div className="studio-hero__copy">
             <p className="studio-kicker">Independent digital studio in Ghana</p>
             <h1 id="page-title">SuadTech</h1>
-            <p className="studio-hero__line">Custom websites, apps, and digital design.</p>
-            <div className="studio-actions">
-              <a className="button button--primary" href="#contact">Start a project</a>
-              <a className="button studio-hero__secondary" href="#projects">Explore projects</a>
-            </div>
+            <p className="studio-hero__line">Custom websites, mobile apps, and tools built for real workflows.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="studio-work" aria-labelledby="studio-work-title">
+        <div className="studio-section studio-container">
+          <div className="studio-section__heading">
+            <h2 id="studio-work-title">Projects</h2>
+            <a className="studio-link" href="#projects">Project review</a>
+          </div>
+          <ul className="studio-work__list">
+            {projects.map((project) => (
+              <li className="studio-work__item" key={project.title}>
+                <div>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  <p className="studio-work__stack">{project.stack.join(" / ")}</p>
+                </div>
+                {(project.href || project.codebase) && (
+                  <div className="studio-work__links">
+                    {project.href && (
+                      <a className="studio-link" href={project.href} target="_blank" rel="noreferrer">
+                        Live demo<span className="visually-hidden"> for {project.title}</span>
+                      </a>
+                    )}
+                    {project.codebase && (
+                      <a className="studio-link" href={project.codebase} target="_blank" rel="noreferrer">
+                        Source code<span className="visually-hidden"> for {project.title}</span>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -54,34 +84,7 @@ export default function SuadTechHome({ projects }) {
         </div>
       </section>
 
-      <section className="studio-work" aria-labelledby="studio-work-title">
-        <div className="studio-section studio-container">
-          <div className="studio-section__heading">
-            <div>
-              <p className="studio-kicker">Portfolio</p>
-              <h2 id="studio-work-title">Selected work</h2>
-            </div>
-            <a className="studio-link" href="#projects">All projects</a>
-          </div>
-          <div className="studio-work__list">
-            {projects.slice(0, 3).map((project) => (
-              <article className="studio-work__item" key={project.title}>
-                <Braces size={22} aria-hidden="true" />
-                <h3>{project.title}</h3>
-                <p>{project.summary}</p>
-                {project.href && (
-                  <a className="studio-link" href={project.href} target="_blank" rel="noreferrer">
-                    Open live demo
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="studio-section studio-container studio-founder" aria-labelledby="studio-founder-title">
-        <img src="/suadik-profile.jpeg" alt="Suadik Husseini" loading="lazy" />
         <div>
           <p className="studio-kicker">About SuadTech</p>
           <h2 id="studio-founder-title">Meet Suadik Husseini</h2>
@@ -89,7 +92,10 @@ export default function SuadTechHome({ projects }) {
             I am the developer and designer behind SuadTech. I work across web development, mobile apps,
             and graphic design, from the first prototype through deployment.
           </p>
-          <a className="studio-link" href="#about">About Suadik</a>
+          <div className="studio-founder__links">
+            <a className="studio-link" href="#about">About Suadik</a>
+            <a className="studio-link" href="#contact">Start a project</a>
+          </div>
         </div>
       </section>
     </>

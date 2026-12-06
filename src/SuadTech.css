@@ -120,26 +120,12 @@
 }
 
 .studio-hero {
-  position: relative;
-  isolation: isolate;
   color: #fff;
-  background: #091117;
-}
-
-.studio-hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: url("/suadtech-workspace.jpg") 76% center / cover no-repeat;
-  opacity: 0.43;
-  content: "";
+  background: #101c1c;
 }
 
 .studio-hero__inner {
-  display: grid;
-  align-items: center;
-  min-height: 27rem;
-  padding-block: 3.9rem;
+  padding-block: 2.25rem 2.5rem;
 }
 
 .studio-hero__copy {
@@ -159,25 +145,18 @@
 
 .studio-hero h1 {
   margin: 0;
-  font-size: 3.65rem;
+  font-size: 3rem;
   line-height: 1;
   font-weight: 800;
 }
 
 .studio-hero__line {
   max-width: 27rem;
-  margin: 1rem 0 0;
+  margin: 0.85rem 0 0;
   color: #eef4f1;
   font-size: 1.42rem;
   font-weight: 550;
   line-height: 1.35;
-}
-
-.studio-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: 1.6rem;
 }
 
 .suadtech .button--primary {
@@ -189,20 +168,6 @@
 .suadtech .button--primary:hover {
   border-color: var(--studio-action-hover);
   background: var(--studio-action-hover);
-}
-
-.studio-actions .button {
-  width: auto;
-}
-
-.studio-hero__secondary {
-  border-color: #9aacaa;
-  background: #0b171c;
-  color: #fff;
-}
-
-.studio-hero__secondary:hover {
-  background: #233a3d;
 }
 
 .studio-section {
@@ -238,8 +203,7 @@
   color: var(--text);
 }
 
-.studio-capabilities,
-.studio-work__list {
+.studio-capabilities {
   display: grid;
 }
 
@@ -261,8 +225,7 @@
   color: var(--accent-strong);
 }
 
-.studio-capability h3,
-.studio-work__item h3 {
+.studio-capability h3 {
   margin: 0.75rem 0 0.4rem;
   font-size: 1.12rem;
   line-height: 1.28;
@@ -276,36 +239,60 @@
 }
 
 .studio-work {
-  border-block: 1px solid var(--border);
-  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
 }
 
-.studio-work__item > svg {
-  color: var(--accent-strong);
+.studio-work__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.studio-work__item .studio-link,
-.studio-founder .studio-link {
-  margin-top: 0.9rem;
-}
-
-.studio-founder {
+.studio-work__item {
   display: grid;
-  align-items: center;
-  gap: 1.35rem;
+  align-items: start;
+  gap: 0.6rem 1.5rem;
 }
 
-.studio-founder img {
-  width: min(100%, 11rem);
-  aspect-ratio: 1;
-  border-radius: 8px;
-  object-fit: cover;
-  object-position: center 29%;
+.studio-work__item h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.16rem;
+  line-height: 1.3;
+}
+
+.studio-work__item p {
+  max-width: 48rem;
+}
+
+.studio-work__item .studio-work__stack {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.studio-work__links,
+.studio-founder__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
 }
 
 .studio-founder p:not(.studio-kicker) {
   max-width: 36rem;
   margin-top: 0.65rem;
+}
+
+.studio-founder__links {
+  margin-top: 0.9rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .studio-footer {
@@ -385,27 +372,19 @@
     --studio-gutter: 2rem;
   }
 
-  .studio-hero::before {
-    opacity: 1;
-    inset-inline-start: 20%;
-    mask-image: linear-gradient(to right, transparent, #000 38%);
-  }
-
   .studio-hero__inner {
-    min-height: 32rem;
+    padding-block: 3rem 3.3rem;
   }
 
   .studio-hero h1 {
-    font-size: 5.6rem;
+    font-size: 4.5rem;
   }
 
   .studio-hero__line {
     font-size: 1.7rem;
-    max-width: 22rem;
   }
 
-  .studio-capabilities,
-  .studio-work__list {
+  .studio-capabilities {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
   }
@@ -416,11 +395,6 @@
 
   .studio-section h2 {
     font-size: 2.25rem;
-  }
-
-  .studio-founder {
-    grid-template-columns: auto 1fr;
-    gap: 2rem;
   }
 
   .studio-footer__inner {
@@ -461,16 +435,12 @@
     border: 1px solid var(--border);
   }
 
-  .studio-hero__inner {
-    min-height: 34rem;
+  .studio-work__item {
+    grid-template-columns: minmax(0, 1fr) 13rem;
   }
 
-  .studio-hero h1 {
-    font-size: 6.75rem;
-  }
-
-  .studio-hero__line {
-    max-width: 26rem;
+  .studio-work__links {
+    justify-content: flex-end;
   }
 }
 

@@ -116,33 +116,71 @@ const skillGroups = [
 
 const projects = [
   {
-    title: "Online Shopping and Delivery Platform",
+    title: "PlayArena",
+    stack: ["Next.js", "TypeScript", "MongoDB", "Socket.IO"],
+    summary:
+      "A gaming competition and community platform with leagues, match sessions, live scores, and real-time chat. It also includes private screen sharing and development work on one-to-many streaming.",
+  },
+  {
+    title: "AI Class",
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "Redis", "Socket.IO"],
+    summary:
+      "The backend for a learning platform that manages courses, extracts text from uploaded documents, schedules assignments, supports live quizzes, and tracks learner progress.",
+  },
+  {
+    title: "Suad Business Technology | Online Shopping and Delivery",
     stack: ["React", "Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB"],
     summary:
-      "A full-featured e-commerce platform with JWT authentication, product management, cart workflows, checkout interactions, and Render/Vercel deployment.",
+      "An online storefront where shoppers can browse products, manage a cart, and check out. The backend handles account authentication and product management.",
     href: "https://e-commerce-1-5umj.onrender.com",
-    codebase: "https://github.com/suadik-error",
+    codebase: "https://github.com/suadik-error/E-Commerce",
   },
   {
     title: "Media Upload Web and Mobile Application",
     stack: ["Node.js", "Express.js", "MongoDB", "React Native", "APK"],
     summary:
-      "A secure upload, storage, and sharing system for images and videos, including authentication, MongoDB GridFS storage, and mobile release preparation.",
-    codebase: "https://github.com/suadik-error",
+      "A system for uploading, storing, and sharing photos and videos. Users sign in to manage their uploads, and the backend stores media in MongoDB GridFS.",
   },
   {
-    title: "E-Commerce Mobile App for University Students",
-    stack: ["React Native", "Mobile commerce", "Product flows"],
+    title: "BexieMart | Campus Marketplace",
+    stack: ["React Native", "Expo", "TypeScript", "Paystack"],
     summary:
-      "A campus-focused mobile commerce experience supporting product discovery, ordering, and practical buying and selling workflows for students.",
-    codebase: "https://github.com/suadik-error",
+      "A mobile marketplace that connects university students with campus vendors. Students can browse and order products, and vendors can manage inventory and orders. I contributed to the app during my internship at Kredibble IT Limited.",
+    codebase: "https://github.com/suadik-error/Bexiemart_new",
   },
   {
     title: "Social Media Multi-Upload Web System",
     stack: ["Web app", "Dashboard", "Workflow automation"],
     summary:
-      "A web dashboard that helps users upload and manage content across multiple social media platforms from one interface.",
-    codebase: "https://github.com/suadik-error",
+      "A dashboard for uploading and managing content across multiple social platforms from one place. I contributed to the project during my internship at Kredibble IT Limited.",
+  },
+  {
+    title: "Ashaiman Hostels Website",
+    stack: ["HTML", "CSS", "JavaScript"],
+    summary:
+      "A hostel website where visitors can compare room types, view the facilities, and fill out a booking request. It also explains how to pay by bank transfer, mobile money, or at the office.",
+    codebase: "https://github.com/suadik-error/Hostel-Repo",
+  },
+  {
+    title: "SuadTech Portfolio",
+    stack: ["React", "Vite", "Express"],
+    summary:
+      "My studio website brings together project descriptions, service details, and contact information. It includes a local dashboard for uploading and reviewing project codebases.",
+    codebase: "https://github.com/suadik-error/Suadik-Portfolio",
+  },
+  {
+    title: "BusiMeans Interns Website",
+    stack: ["HTML", "CSS"],
+    summary:
+      "A team-built business website with home, about, services, and contact pages. I contributed image assets to the project.",
+    codebase: "https://github.com/suadik-error/Busimeans-interns-website",
+  },
+  {
+    title: "Global Opportunities",
+    stack: ["Expo", "Next.js", "Express", "Prisma"],
+    summary:
+      "A team project with a mobile app, an admin website, and an API. My contributions included changes to mobile sign-in and registration screens and the app's API integration.",
+    codebase: "https://github.com/suadik-error/Global-Opportunities",
   },
 ];
 
