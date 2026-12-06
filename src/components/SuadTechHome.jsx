@@ -1,4 +1,5 @@
 import { Globe2, Layers3, Smartphone } from "lucide-react";
+import ProjectArtwork from "./ProjectArtwork";
 
 const focusAreas = [
   {
@@ -39,26 +40,27 @@ export default function SuadTechHome({ projects }) {
           </div>
           <ul className="studio-work__list">
             {projects.map((project) => (
-              <li className="studio-work__item" key={project.title}>
-                <div>
+              <li className={project.artwork ? "studio-work__item studio-work__item--illustrated" : "studio-work__item"} key={project.title}>
+                <ProjectArtwork artwork={project.artwork} />
+                <div className="studio-work__body">
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
                   <p className="studio-work__stack">{project.stack.join(" / ")}</p>
+                  {(project.href || project.codebase) && (
+                    <div className="studio-work__links">
+                      {project.href && (
+                        <a className="studio-link" href={project.href} target="_blank" rel="noreferrer">
+                          Live demo<span className="visually-hidden"> for {project.title}</span>
+                        </a>
+                      )}
+                      {project.codebase && (
+                        <a className="studio-link" href={project.codebase} target="_blank" rel="noreferrer">
+                          Source code<span className="visually-hidden"> for {project.title}</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
-                {(project.href || project.codebase) && (
-                  <div className="studio-work__links">
-                    {project.href && (
-                      <a className="studio-link" href={project.href} target="_blank" rel="noreferrer">
-                        Live demo<span className="visually-hidden"> for {project.title}</span>
-                      </a>
-                    )}
-                    {project.codebase && (
-                      <a className="studio-link" href={project.codebase} target="_blank" rel="noreferrer">
-                        Source code<span className="visually-hidden"> for {project.title}</span>
-                      </a>
-                    )}
-                  </div>
-                )}
               </li>
             ))}
           </ul>

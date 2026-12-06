@@ -120,12 +120,26 @@
 }
 
 .studio-hero {
+  position: relative;
+  isolation: isolate;
   color: #fff;
-  background: #101c1c;
+  background: #091117;
+}
+
+.studio-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/suadtech-workspace.jpg") 74% 55% / cover no-repeat;
+  opacity: 0.35;
+  content: "";
 }
 
 .studio-hero__inner {
-  padding-block: 2.25rem 2.5rem;
+  display: grid;
+  align-content: center;
+  min-height: 15rem;
+  padding-block: 2.25rem;
 }
 
 .studio-hero__copy {
@@ -215,6 +229,47 @@
   overflow-wrap: anywhere;
 }
 
+.studio-work__body {
+  min-width: 0;
+}
+
+.project-artwork {
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  aspect-ratio: 8 / 5;
+}
+
+.project-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-artwork--logo {
+  background: #101317;
+}
+
+.project-artwork figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.2rem 0.5rem;
+  border-top-left-radius: 6px;
+  background: #101c1c;
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.suadtech .project-card .project-artwork {
+  margin-bottom: 0.85rem;
+}
+
 .studio-capability__icon {
   display: grid;
   place-items: center;
@@ -274,6 +329,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1rem;
+}
+
+.studio-work__links {
+  margin-top: 0.65rem;
 }
 
 .studio-founder p:not(.studio-kicker) {
@@ -372,7 +431,15 @@
     --studio-gutter: 2rem;
   }
 
+  .studio-hero::before {
+    inset-inline-start: 21%;
+    mask-image: linear-gradient(to right, transparent, #000 52%);
+    opacity: 1;
+    background-position: right 58%;
+  }
+
   .studio-hero__inner {
+    min-height: 21rem;
     padding-block: 3rem 3.3rem;
   }
 
@@ -387,6 +454,10 @@
   .studio-capabilities {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
+  }
+
+  .studio-work__item--illustrated {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
   }
 
   .studio-section {
@@ -435,12 +506,8 @@
     border: 1px solid var(--border);
   }
 
-  .studio-work__item {
-    grid-template-columns: minmax(0, 1fr) 13rem;
-  }
-
-  .studio-work__links {
-    justify-content: flex-end;
+  .studio-work__item--illustrated {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
   }
 }
 

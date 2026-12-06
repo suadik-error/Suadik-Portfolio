@@ -6,6 +6,7 @@ import ThemeToggle from "./components/ThemeToggle";
 import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
 import SuadTechHome from "./components/SuadTechHome";
+import ProjectArtwork from "./components/ProjectArtwork";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
 const MAX_UPLOAD_BYTES = 45 * 1024 * 1024;
@@ -117,18 +118,33 @@ const skillGroups = [
 const projects = [
   {
     title: "PlayArena",
+    artwork: {
+      src: "/project-playarena.jpg",
+      alt: "PlayArena logo in lime and white",
+      isLogo: true,
+    },
     stack: ["Next.js", "TypeScript", "MongoDB", "Socket.IO"],
     summary:
       "A gaming competition and community platform with leagues, match sessions, live scores, and real-time chat. It also includes private screen sharing and development work on one-to-many streaming.",
   },
   {
     title: "AI Class",
+    artwork: {
+      src: "/project-ai-class.jpg",
+      alt: "Tablet with an illustrated quiz alongside printed worksheets",
+      isIllustration: true,
+    },
     stack: ["NestJS", "TypeScript", "PostgreSQL", "Redis", "Socket.IO"],
     summary:
       "The backend for a learning platform that manages courses, extracts text from uploaded documents, schedules assignments, supports live quizzes, and tracks learner progress.",
   },
   {
     title: "Suad Business Technology | Online Shopping and Delivery",
+    artwork: {
+      src: "/project-suad-commerce.jpg",
+      alt: "Shipping parcels beside a laptop displaying an illustrated online store",
+      isIllustration: true,
+    },
     stack: ["React", "Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB"],
     summary:
       "An online storefront where shoppers can browse products, manage a cart, and check out. The backend handles account authentication and product management.",
@@ -143,6 +159,11 @@ const projects = [
   },
   {
     title: "BexieMart | Campus Marketplace",
+    artwork: {
+      src: "/project-bexiemart.jpg",
+      alt: "Phone displaying an illustrated marketplace beside textbooks",
+      isIllustration: true,
+    },
     stack: ["React Native", "Expo", "TypeScript", "Paystack"],
     summary:
       "A mobile marketplace that connects university students with campus vendors. Students can browse and order products, and vendors can manage inventory and orders. I contributed to the app during my internship at Kredibble IT Limited.",
@@ -470,6 +491,7 @@ function ProjectsPage({ dashboardError, dashboardProjects, onNavigate, onProject
       <div className="project-list">
         {visibleProjects.map((project) => (
           <article className="project-card" key={project.id ?? project.title}>
+            <ProjectArtwork artwork={project.artwork} />
             <div>
               <h2>{project.title}</h2>
               <p>{project.summary}</p>
