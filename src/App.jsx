@@ -298,7 +298,7 @@ function getInitialPage() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState("dark");
   const [activePage, setActivePage] = useState(getInitialPage);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
