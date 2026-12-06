@@ -1,6 +1,6 @@
-# Suadik Portfolio
+# SuadTech
 
-Personal portfolio website for Suadik Husseini, built with a React + Vite frontend and an Express backend.
+Digital studio and project portfolio for Suadik Husseini, built with a React + Vite frontend and an Express backend.
 
 ## Overview
 
@@ -8,6 +8,7 @@ This project presents:
 
 - a responsive portfolio landing page
 - project highlights and professional profile sections
+- a local upload dashboard for registering and running project codebases
 - a portfolio chatbot with profile-based responses
 - a contact-ready backend service
 
@@ -62,6 +63,21 @@ Run the backend from the project root in a second terminal:
 ```bash
 npm run server
 ```
+
+To enable the project dashboard, set `ENABLE_LOCAL_PROJECT_RUNNER=true` in
+`server/.env` and restart the backend. When enabled, the backend listens only on
+`127.0.0.1`. Open:
+
+```text
+http://127.0.0.1:5173/#dashboard
+```
+
+The dashboard can register a local codebase path or upload a clean source folder. For MERN
+projects, add your MongoDB connection string in `server/.env` as `MONGO_URI`, or paste it
+into the dashboard's MongoDB URL field for that project. Uploaded projects and dashboard data
+are stored locally under `server/uploads/` and `server/data/`, which are ignored by Git.
+Only register or upload code you trust to run on your machine. For remote reviewers,
+use the Projects page's live demo and codebase links.
 
 Alternative backend command from inside `server/`:
 

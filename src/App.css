@@ -110,6 +110,26 @@
   color: var(--text);
 }
 
+.menu-toggle {
+  display: none;
+  place-items: center;
+  gap: 0.22rem;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.menu-toggle span {
+  display: block;
+  width: 1.15rem;
+  height: 0.12rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -393,7 +413,264 @@
 }
 
 .text-link--secondary {
-  color: var(--text-muted);
+  color: var(--muted);
+}
+
+.text-button {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.project-review-strip,
+.dashboard-panel,
+.runner-detail,
+.notice-text {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.project-review-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem;
+}
+
+.project-review-strip h2,
+.panel-heading h2,
+.runner-detail h3,
+.codebase-preview h3,
+.runner-log-panel h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.18;
+}
+
+.project-status {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.notice-text {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  color: var(--muted);
+}
+
+.notice-text--strong {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 86%, #0f766e 14%);
+}
+
+.dashboard-view {
+  gap: 1rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.dashboard-panel {
+  padding: 1.2rem;
+}
+
+.dashboard-form,
+.project-runner,
+.runner-detail,
+.codebase-preview,
+.runner-log-panel,
+.folder-upload {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel-heading {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.form-field span,
+.runner-meta dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.72rem 0.82rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  color: var(--text);
+  outline: none;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.dashboard-actions,
+.runner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.folder-upload {
+  margin-top: 0.2rem;
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+}
+
+.project-switcher {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.project-switch {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.project-switch span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.project-switch.is-active,
+.project-switch:hover {
+  background: var(--surface-alt);
+}
+
+.runner-detail {
+  padding: 1rem;
+  background: color-mix(in srgb, var(--surface) 90%, #0f766e 10%);
+}
+
+.runner-detail__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.status-pill--running,
+.status-pill--completed {
+  background: #0f766e;
+  color: #f8fafc;
+}
+
+.status-pill--failed {
+  background: #b91c1c;
+  color: #f8fafc;
+}
+
+.runner-meta {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.runner-meta div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.runner-meta dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.code-file-list {
+  display: grid;
+  gap: 0.35rem;
+  max-height: 18rem;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.code-file-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.code-file-list span {
+  overflow-wrap: anywhere;
+}
+
+.code-file-list small {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.runner-log {
+  max-height: 18rem;
+  margin: 0;
+  padding: 0.9rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(2, 6, 23, 0.52);
+  color: #d1fae5;
+  font-size: 0.82rem;
+  white-space: pre-wrap;
 }
 
 .timeline {
@@ -724,8 +1001,14 @@
 
   .service-grid,
   .project-list,
-  .education-grid {
+  .education-grid,
+  .dashboard-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid,
+  .project-review-strip {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -742,12 +1025,52 @@
   }
 
 
+  .topbar {
+    position: sticky;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.55rem;
+  }
+
   .brand {
+    width: auto;
+  }
+
+  .brand-copy span {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .topnav {
+    display: none;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
+    overflow: visible;
+  }
+
+  .topnav.is-open {
+    display: flex;
+  }
+
+  .topnav__item {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
   }
 
   .theme-toggle {
-    width: 100%;
+    width: auto;
+    min-width: 2.9rem;
+    padding: 0.4rem;
+  }
+
+  .theme-toggle > span:first-child {
+    display: none;
   }
 
   .hero-view {
@@ -774,7 +1097,28 @@
   .skill-grid,
   .project-list,
   .education-grid,
-  .contact-grid {
+  .contact-grid,
+  .dashboard-grid,
+  .form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-review-strip,
+  .runner-detail__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard-panel {
+    padding: 1rem;
+  }
+
+  .dashboard-actions .button,
+  .runner-actions .button {
+    flex: 1 1 100%;
+  }
+
+  .code-file-list li {
+    display: grid;
   }
 }

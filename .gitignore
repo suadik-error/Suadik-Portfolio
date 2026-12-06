@@ -14,10 +14,14 @@ dist-ssr
 .env
 .env.*
 !.env.example
+server/.env
+server/data/
+server/uploads/
 .tmp-chrome-desktop
 .tmp-chrome-dump-chrome
 .tmp-chrome-dump-home/
 .tmp-edge-desktop/
+.tmp-suadtech-chrome-*/
 
 # Editor directories and files
 .vscode/*

@@ -1,17 +1,60 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { Code2, LayoutDashboard, Menu, X } from "lucide-react";
 import "./App.css";
+import "./SuadTech.css";
 import ThemeToggle from "./components/ThemeToggle";
 import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
+import SuadTechHome from "./components/SuadTechHome";
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
+const MAX_UPLOAD_BYTES = 45 * 1024 * 1024;
+const MAX_SINGLE_FILE_BYTES = 8 * 1024 * 1024;
 
 const pages = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
   { id: "services", label: "Services" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
+  { id: "dashboard", label: "Dashboard" },
   { id: "recommendations", label: "Recommendations" },
   { id: "contact", label: "Contact" },
 ];
+
+const projectTypeDefaults = {
+  MERN: {
+    frontendPath: "frontend",
+    backendPath: "backend",
+    frontendCommand: "npm run dev -- --host 0.0.0.0",
+    backendCommand: "npm run dev",
+    installCommand: "npm install",
+    reviewUrl: "http://localhost:5174",
+  },
+  "React/Vite": {
+    frontendPath: ".",
+    backendPath: "",
+    frontendCommand: "npm run dev -- --host 0.0.0.0",
+    backendCommand: "",
+    installCommand: "npm install",
+    reviewUrl: "http://localhost:5174",
+  },
+  "Node API": {
+    frontendPath: "",
+    backendPath: ".",
+    frontendCommand: "",
+    backendCommand: "npm run dev",
+    installCommand: "npm install",
+    reviewUrl: "http://localhost:5001",
+  },
+  Other: {
+    frontendPath: ".",
+    backendPath: "",
+    frontendCommand: "",
+    backendCommand: "",
+    installCommand: "npm install",
+    reviewUrl: "http://localhost:5174",
+  },
+};
 
 const services = [
   {
@@ -157,17 +200,6 @@ const contactLinks = [
     value: "github.com/suadik-error",
     href: "https://github.com/suadik-error",
   },
-  {
-    label: "Portfolio",
-    value: "suadik-portfolio.onrender.com",
-    href: "https://suadik-portfolio.onrender.com",
-  },
-];
-
-const stats = [
-  { value: "2022", label: "Started professional design and web work" },
-  { value: "MERN", label: "Core full-stack development focus" },
-  { value: "Mobile", label: "React Native and APK workflow experience" },
 ];
 
 function getInitialPage() {
@@ -176,15 +208,45 @@ function getInitialPage() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   const [activePage, setActivePage] = useState(getInitialPage);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dashboardProjects, setDashboardProjects] = useState([]);
+  const [dashboardError, setDashboardError] = useState("");
+
+  const fetchDashboardProjects = useCallback(async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/projects`);
+
+      if (!response.ok) {
+        throw new Error("Project dashboard is not available yet.");
+      }
+
+      const data = await response.json();
+      setDashboardProjects(data.projects || []);
+      setDashboardError("");
+    } catch (error) {
+      setDashboardError(
+        `${error.message} Enable the local runner in server/.env and start it with npm run server.`
+      );
+    }
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   useEffect(() => {
-    const handleLocationChange = () => setActivePage(getInitialPage());
+    if (activePage === "projects" || activePage === "dashboard") {
+      fetchDashboardProjects();
+    }
+  }, [activePage, fetchDashboardProjects]);
+
+  useEffect(() => {
+    const handleLocationChange = () => {
+      setActivePage(getInitialPage());
+      setMobileMenuOpen(false);
+    };
     window.addEventListener("hashchange", handleLocationChange);
     window.addEventListener("popstate", handleLocationChange);
     return () => {
@@ -193,55 +255,101 @@ export default function App() {
     };
   }, []);
 
-  const activeLabel = useMemo(
-    () => pages.find((page) => page.id === activePage)?.label ?? "Home",
-    [activePage]
-  );
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [activePage]);
 
   const navigateTo = (pageId) => {
     setActivePage(pageId);
+    setMobileMenuOpen(false);
     window.history.pushState(null, "", `#${pageId}`);
   };
 
+  const runProjectAction = useCallback(
+    async (projectId, action) => {
+      const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/${action}`, {
+        method: "POST",
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || `Could not ${action} project.`);
+      }
+
+      await fetchDashboardProjects();
+      return data;
+    },
+    [fetchDashboardProjects]
+  );
+
   return (
-    <div className="app-shell">
-      <header className="topbar">
-        <button className="brand" type="button" onClick={() => navigateTo("home")}>
-          <span className="brand-mark">SH</span>
-          <span className="brand-copy">
-            <strong>Suadik Husseini</strong>
-            <span>Full-Stack Web & Mobile Developer</span>
-          </span>
-        </button>
+    <div className="app-shell suadtech">
+      <header className="studio-header" onKeyDown={(event) => {
+        if (event.key === "Escape" && mobileMenuOpen) {
+          setMobileMenuOpen(false);
+          event.currentTarget.querySelector(".studio-menu-toggle")?.focus();
+        }
+      }}>
+        <div className="studio-header__inner studio-container">
+          <a className="studio-brand" href="#home" aria-label="SuadTech home" onClick={() => setMobileMenuOpen(false)}>
+            <span className="studio-brand__mark"><Code2 size={21} aria-hidden="true" /></span>
+            <span>SuadTech</span>
+          </a>
 
-        <nav className="topnav" aria-label="Portfolio pages">
-          {pages.map((page) => (
+          <nav className={mobileMenuOpen ? "studio-nav is-open" : "studio-nav"} id="studio-nav" aria-label="Main navigation">
+            {pages.filter((page) => page.id !== "recommendations").map((page) => (
+              <a
+                className={`studio-nav__link studio-nav__link--${page.id}`}
+                key={page.id}
+                href={`#${page.id}`}
+                onClick={() => setMobileMenuOpen(false)}
+                aria-current={page.id === activePage ? "page" : undefined}
+              >
+                {page.id === "dashboard" && <LayoutDashboard size={17} aria-hidden="true" />}
+                {page.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="studio-header__controls">
+            <ThemeToggle
+              theme={theme}
+              onToggle={() => setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark")}
+            />
             <button
-              className={page.id === activePage ? "topnav__item is-active" : "topnav__item"}
-              key={page.id}
+              className="studio-menu-toggle"
               type="button"
-              onClick={() => navigateTo(page.id)}
-              aria-current={page.id === activePage ? "page" : undefined}
+              onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="studio-nav"
             >
-              {page.label}
+              {mobileMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
             </button>
-          ))}
-        </nav>
-
-        <ThemeToggle
-          theme={theme}
-          onToggle={() =>
-            setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"))
-          }
-        />
+          </div>
+        </div>
       </header>
 
-      <main className="page-layout" aria-labelledby="page-title">
-        <p className="page-kicker">{activeLabel}</p>
-        {activePage === "home" && <HomePage />}
+      <main className={activePage === "home" ? "studio-home" : "page-layout"} aria-labelledby="page-title">
+        {activePage === "home" && <SuadTechHome projects={projects} />}
         {activePage === "about" && <AboutPage />}
         {activePage === "services" && <ServicesPage />}
-        {activePage === "projects" && <ProjectsPage />}
+        {activePage === "projects" && (
+          <ProjectsPage
+            dashboardError={dashboardError}
+            dashboardProjects={dashboardProjects}
+            onNavigate={navigateTo}
+            onProjectAction={runProjectAction}
+          />
+        )}
+        {activePage === "dashboard" && (
+          <DashboardPage
+            dashboardError={dashboardError}
+            onProjectAction={runProjectAction}
+            onRefreshProjects={fetchDashboardProjects}
+            projects={dashboardProjects}
+          />
+        )}
         {activePage === "recommendations" && <RecommendationsPage />}
         {activePage === "contact" && <ContactPage />}
       </main>
@@ -251,54 +359,12 @@ export default function App() {
   );
 }
 
-function HomePage() {
-  return (
-    <section className="hero-view">
-      <div className="hero-copy">
-        <p className="eyebrow">Ghana-based developer, designer, and IT support provider</p>
-        <h1 id="page-title">Building practical web, mobile, and design solutions from idea to deployment.</h1>
-        <p className="hero-text">
-          I am a results-driven Full-Stack Web and Mobile Developer with experience building
-          responsive applications, RESTful APIs, authentication systems, database-driven products,
-          deployment workflows, and client-facing graphic materials.
-        </p>
-
-        <div className="hero-actions">
-          <button className="button button--primary" type="button" onClick={() => setHashPage("services")}>
-            View Services
-          </button>
-          <a className="button button--secondary" href="/suadik-husseini-cv.pdf" download>
-            Download CV
-          </a>
-        </div>
-
-        <div className="stats-grid" aria-label="Profile highlights">
-          {stats.map((item) => (
-            <div className="stat-card" key={item.value}>
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <aside className="portrait-panel" aria-label="Portrait and profile summary">
-        <img src="/suadik-profile.jpeg" alt="Portrait of Suadik Husseini" />
-        <div className="portrait-panel__body">
-          <span>Available for</span>
-          <strong>Web apps, mobile app support, graphic design, documentation, and software setup.</strong>
-        </div>
-      </aside>
-    </section>
-  );
-}
-
 function ServicesPage() {
   return (
     <section className="content-view">
       <div className="section-heading">
         <p className="eyebrow">Services</p>
-        <h1 id="page-title">A practical service mix for businesses, students, and growing digital products.</h1>
+        <h1 id="page-title">Web, mobile, and design services</h1>
       </div>
 
       <div className="service-grid">
@@ -333,17 +399,39 @@ function ServicesPage() {
   );
 }
 
-function ProjectsPage() {
+function ProjectsPage({ dashboardError, dashboardProjects, onNavigate, onProjectAction }) {
+  const runnableProjects = dashboardProjects.map((project) => ({
+    ...project,
+    summary: project.summary || "Uploaded local project ready for client review.",
+    stack: project.stack?.length ? project.stack : [project.projectType || "Local project"],
+    href: project.liveUrl,
+    codebase: project.codebaseUrl,
+    isRunnable: true,
+  }));
+  const visibleProjects = [...runnableProjects, ...projects];
+
   return (
     <section className="content-view">
       <div className="section-heading">
         <p className="eyebrow">Projects</p>
-        <h1 id="page-title">Selected work across commerce, media uploads, mobile apps, and workflow dashboards.</h1>
+        <h1 id="page-title">SuadTech projects</h1>
       </div>
 
+      <div className="project-review-strip">
+        <div>
+          <p className="eyebrow">Local runner</p>
+          <h2>{dashboardProjects.length} uploaded project{dashboardProjects.length === 1 ? "" : "s"}</h2>
+        </div>
+        <button className="button button--primary" type="button" onClick={() => onNavigate("dashboard")}>
+          Open Dashboard
+        </button>
+      </div>
+
+      {dashboardError && <p className="notice-text">{dashboardError}</p>}
+
       <div className="project-list">
-        {projects.map((project) => (
-          <article className="project-card" key={project.title}>
+        {visibleProjects.map((project) => (
+          <article className="project-card" key={project.id ?? project.title}>
             <div>
               <h2>{project.title}</h2>
               <p>{project.summary}</p>
@@ -353,13 +441,541 @@ function ProjectsPage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            {project.href && (
-              <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
-                Open live project
-              </a>
+            {project.runtime && (
+              <p className="project-status">
+                Status: <strong>{project.runtime.status}</strong>
+                {project.hasMongoUri ? " | MongoDB configured" : ""}
+              </p>
             )}
+            <div className="project-card__actions">
+              {project.href && (
+                <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
+                  Open live project
+                </a>
+              )}
+              {project.codebase && (
+                <a className="text-link text-link--secondary" href={project.codebase} target="_blank" rel="noreferrer">
+                  View codebase
+                </a>
+              )}
+              {project.isRunnable && (
+                <>
+                  <button
+                    className="text-button"
+                    type="button"
+                    onClick={() => onProjectAction(project.id, "start")}
+                  >
+                    Run locally
+                  </button>
+                  {project.reviewUrl && (
+                    <a className="text-link" href={project.reviewUrl} target="_blank" rel="noreferrer">
+                      Review app
+                    </a>
+                  )}
+                </>
+              )}
+            </div>
           </article>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function DashboardPage({ dashboardError, onProjectAction, onRefreshProjects, projects }) {
+  const [form, setForm] = useState(() => createEmptyProjectForm());
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [activeProjectId, setActiveProjectId] = useState("");
+  const [projectDetails, setProjectDetails] = useState({});
+  const [busyAction, setBusyAction] = useState("");
+  const [message, setMessage] = useState("");
+
+  const activeProject = projects.find((project) => project.id === activeProjectId);
+  const activeDetail = activeProjectId ? projectDetails[activeProjectId] : null;
+  const activeRuntime = activeDetail?.runtime || activeProject?.runtime;
+  const activeFiles = activeDetail?.files || [];
+
+  const loadProjectDetail = useCallback(async (projectId) => {
+    if (!projectId) {
+      return;
+    }
+
+    const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}`);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not load project details.");
+    }
+
+    setProjectDetails((currentDetails) => ({
+      ...currentDetails,
+      [projectId]: data,
+    }));
+  }, []);
+
+  useEffect(() => {
+    if (!activeProjectId && projects.length > 0) {
+      setActiveProjectId(projects[0].id);
+    }
+  }, [activeProjectId, projects]);
+
+  useEffect(() => {
+    if (activeProjectId) {
+      loadProjectDetail(activeProjectId).catch((error) => setMessage(error.message));
+    }
+  }, [activeProjectId, loadProjectDetail, projects.length]);
+
+  const updateForm = (field, value) => {
+    setForm((currentForm) => ({
+      ...currentForm,
+      [field]: value,
+    }));
+  };
+
+  const updateProjectType = (projectType) => {
+    const defaults = projectTypeDefaults[projectType] || projectTypeDefaults.Other;
+
+    setForm((currentForm) => ({
+      ...currentForm,
+      ...defaults,
+      projectType,
+      title: currentForm.title,
+      summary: currentForm.summary,
+      stack: currentForm.stack,
+      codebaseUrl: currentForm.codebaseUrl,
+      liveUrl: currentForm.liveUrl,
+      localPath: currentForm.localPath,
+      mongoUri: currentForm.mongoUri,
+    }));
+  };
+
+  const refreshAfterChange = async (projectId = activeProjectId) => {
+    await onRefreshProjects();
+    if (projectId) {
+      await loadProjectDetail(projectId);
+    }
+  };
+
+  const submitProject = async (event) => {
+    event.preventDefault();
+    setBusyAction("save");
+    setMessage("");
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/projects`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Could not save project.");
+      }
+
+      setActiveProjectId(data.project.id);
+      setMessage("Project saved. You can install dependencies or run it for review.");
+      await refreshAfterChange(data.project.id);
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusyAction("");
+    }
+  };
+
+  const uploadProjectFolder = async () => {
+    setBusyAction("upload");
+    setMessage("");
+
+    try {
+      const uploadFiles = [];
+      let totalBytes = 0;
+      let skipped = 0;
+
+      for (const file of Array.from(selectedFiles)) {
+        const relativePath = file.webkitRelativePath || file.name;
+
+        if (shouldSkipProjectFile(relativePath) || file.size > MAX_SINGLE_FILE_BYTES) {
+          skipped += 1;
+          continue;
+        }
+
+        if (totalBytes + file.size > MAX_UPLOAD_BYTES) {
+          skipped += 1;
+          continue;
+        }
+
+        uploadFiles.push({
+          name: file.name,
+          relativePath,
+          encoding: "base64",
+          content: await readFileAsBase64(file),
+        });
+        totalBytes += file.size;
+      }
+
+      if (uploadFiles.length === 0) {
+        throw new Error("Choose a project folder with source files under the upload size limit.");
+      }
+
+      const response = await fetch(`${API_BASE_URL}/api/projects/upload`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          files: uploadFiles,
+        }),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Could not upload project.");
+      }
+
+      setActiveProjectId(data.project.id);
+      setSelectedFiles([]);
+      setMessage(
+        `Uploaded ${uploadFiles.length} file${uploadFiles.length === 1 ? "" : "s"} (${formatBytes(
+          totalBytes
+        )}). ${skipped} skipped.`
+      );
+      await refreshAfterChange(data.project.id);
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusyAction("");
+    }
+  };
+
+  const runDashboardAction = async (projectId, action) => {
+    setBusyAction(`${action}-${projectId}`);
+    setMessage("");
+
+    try {
+      await onProjectAction(projectId, action);
+      const labels = {
+        install: "Dependency install finished.",
+        start: "Project runner started.",
+        stop: "Project runner stopped.",
+      };
+      setMessage(labels[action] || "Project action finished.");
+      await refreshAfterChange(projectId);
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusyAction("");
+    }
+  };
+
+  return (
+    <section className="content-view dashboard-view">
+      <div className="section-heading">
+        <p className="eyebrow">Upload dashboard</p>
+        <h1 id="page-title">Project dashboard</h1>
+      </div>
+
+      {dashboardError && <p className="notice-text">{dashboardError}</p>}
+      {message && <p className="notice-text notice-text--strong">{message}</p>}
+
+      <div className="dashboard-grid">
+        <form className="dashboard-panel dashboard-form" onSubmit={submitProject}>
+          <div className="panel-heading">
+            <p className="eyebrow">Project setup</p>
+            <h2>Codebase details</h2>
+          </div>
+
+          <label className="form-field">
+            <span>Project title</span>
+            <input
+              value={form.title}
+              onChange={(event) => updateForm("title", event.target.value)}
+              placeholder="Client dashboard, e-commerce API, upload app..."
+              required
+            />
+          </label>
+
+          <label className="form-field">
+            <span>Summary</span>
+            <textarea
+              value={form.summary}
+              onChange={(event) => updateForm("summary", event.target.value)}
+              placeholder="What the project does and what the client should review."
+              rows="4"
+            />
+          </label>
+
+          <div className="form-grid">
+            <label className="form-field">
+              <span>Project type</span>
+              <select value={form.projectType} onChange={(event) => updateProjectType(event.target.value)}>
+                <option>MERN</option>
+                <option>React/Vite</option>
+                <option>Node API</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label className="form-field">
+              <span>Tech stack</span>
+              <input
+                value={form.stack}
+                onChange={(event) => updateForm("stack", event.target.value)}
+                placeholder="React, Node.js, Express, MongoDB"
+              />
+            </label>
+          </div>
+
+          <div className="form-grid">
+            <label className="form-field">
+              <span>Codebase URL</span>
+              <input
+                value={form.codebaseUrl}
+                onChange={(event) => updateForm("codebaseUrl", event.target.value)}
+                placeholder="https://github.com/..."
+              />
+            </label>
+
+            <label className="form-field">
+              <span>Live URL</span>
+              <input
+                value={form.liveUrl}
+                onChange={(event) => updateForm("liveUrl", event.target.value)}
+                placeholder="https://project-demo.com"
+              />
+            </label>
+          </div>
+
+          <label className="form-field">
+            <span>MongoDB URL</span>
+            <input
+              type="password"
+              value={form.mongoUri}
+              onChange={(event) => updateForm("mongoUri", event.target.value)}
+            />
+          </label>
+
+          <label className="form-field">
+            <span>Local codebase path</span>
+            <input
+              value={form.localPath}
+              onChange={(event) => updateForm("localPath", event.target.value)}
+              placeholder="C:\\Users\\suadi\\Projects\\my-mern-app"
+            />
+          </label>
+
+          <div className="form-grid">
+            <label className="form-field">
+              <span>Frontend folder</span>
+              <input
+                value={form.frontendPath}
+                onChange={(event) => updateForm("frontendPath", event.target.value)}
+                placeholder="frontend"
+              />
+            </label>
+
+            <label className="form-field">
+              <span>Backend folder</span>
+              <input
+                value={form.backendPath}
+                onChange={(event) => updateForm("backendPath", event.target.value)}
+                placeholder="backend"
+              />
+            </label>
+          </div>
+
+          <div className="form-grid">
+            <label className="form-field">
+              <span>Frontend run command</span>
+              <input
+                value={form.frontendCommand}
+                onChange={(event) => updateForm("frontendCommand", event.target.value)}
+                placeholder="npm run dev -- --host 0.0.0.0"
+              />
+            </label>
+
+            <label className="form-field">
+              <span>Backend run command</span>
+              <input
+                value={form.backendCommand}
+                onChange={(event) => updateForm("backendCommand", event.target.value)}
+                placeholder="npm run dev"
+              />
+            </label>
+          </div>
+
+          <div className="form-grid">
+            <label className="form-field">
+              <span>Install command</span>
+              <input
+                value={form.installCommand}
+                onChange={(event) => updateForm("installCommand", event.target.value)}
+                placeholder="npm install"
+              />
+            </label>
+
+            <label className="form-field">
+              <span>Review URL</span>
+              <input
+                value={form.reviewUrl}
+                onChange={(event) => updateForm("reviewUrl", event.target.value)}
+                placeholder="http://localhost:5174"
+              />
+            </label>
+          </div>
+
+          <div className="dashboard-actions">
+            <button className="button button--primary" disabled={busyAction === "save"} type="submit">
+              Save Project
+            </button>
+            <button
+              className="button button--secondary"
+              type="button"
+              onClick={() => setForm(createEmptyProjectForm())}
+            >
+              Clear
+            </button>
+          </div>
+
+          <div className="folder-upload">
+            <label className="form-field">
+              <span>Upload source folder</span>
+              <input
+                type="file"
+                multiple
+                webkitdirectory=""
+                directory=""
+                onChange={(event) => setSelectedFiles(event.target.files || [])}
+              />
+            </label>
+            <p className="muted">
+              Upload skips `.git`, `node_modules`, builds, `.env` files, and files over {formatBytes(MAX_SINGLE_FILE_BYTES)}.
+            </p>
+            <button
+              className="button button--secondary"
+              disabled={busyAction === "upload" || selectedFiles.length === 0}
+              type="button"
+              onClick={uploadProjectFolder}
+            >
+              Upload Folder
+            </button>
+          </div>
+        </form>
+
+        <div className="dashboard-panel project-runner">
+          <div className="panel-heading">
+            <p className="eyebrow">Runner</p>
+            <h2>Local review controls</h2>
+          </div>
+
+          {projects.length === 0 ? (
+            <p className="muted">No uploaded projects yet. Save a local path or upload a clean source folder to begin.</p>
+          ) : (
+            <>
+              <div className="project-switcher" aria-label="Uploaded projects">
+                {projects.map((project) => (
+                  <button
+                    className={project.id === activeProjectId ? "project-switch is-active" : "project-switch"}
+                    key={project.id}
+                    type="button"
+                    onClick={() => setActiveProjectId(project.id)}
+                  >
+                    <strong>{project.title}</strong>
+                    <span>{project.projectType || "Project"} | {project.runtime?.status || "stopped"}</span>
+                  </button>
+                ))}
+              </div>
+
+              {activeProject && (
+                <article className="runner-detail">
+                  <div className="runner-detail__header">
+                    <div>
+                      <h3>{activeProject.title}</h3>
+                      <p className="muted">{activeProject.summary || "Ready for local review."}</p>
+                    </div>
+                    <span className={`status-pill status-pill--${activeRuntime?.status || "stopped"}`}>
+                      {activeRuntime?.status || "stopped"}
+                    </span>
+                  </div>
+
+                  <div className="runner-actions">
+                    <button
+                      className="button button--secondary"
+                      disabled={busyAction === `install-${activeProject.id}`}
+                      type="button"
+                      onClick={() => runDashboardAction(activeProject.id, "install")}
+                    >
+                      Install
+                    </button>
+                    <button
+                      className="button button--primary"
+                      disabled={busyAction === `start-${activeProject.id}`}
+                      type="button"
+                      onClick={() => runDashboardAction(activeProject.id, "start")}
+                    >
+                      Run
+                    </button>
+                    <button
+                      className="button button--secondary"
+                      disabled={busyAction === `stop-${activeProject.id}`}
+                      type="button"
+                      onClick={() => runDashboardAction(activeProject.id, "stop")}
+                    >
+                      Stop
+                    </button>
+                    {activeProject.reviewUrl && (
+                      <a className="button button--secondary" href={activeProject.reviewUrl} target="_blank" rel="noreferrer">
+                        Review
+                      </a>
+                    )}
+                  </div>
+
+                  <dl className="runner-meta">
+                    <div>
+                      <dt>Code path</dt>
+                      <dd>{activeProject.localPath || "No local path saved"}</dd>
+                    </div>
+                    <div>
+                      <dt>Database</dt>
+                      <dd>{activeProject.hasMongoUri ? "MongoDB URL saved for runner" : "Uses server .env MONGO_URI if available"}</dd>
+                    </div>
+                    <div>
+                      <dt>Commands</dt>
+                      <dd>
+                        {activeProject.backendCommand || "No backend command"} / {activeProject.frontendCommand || "No frontend command"}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div className="codebase-preview">
+                    <h3>Codebase files</h3>
+                    {activeFiles.length > 0 ? (
+                      <ul className="code-file-list">
+                        {activeFiles.slice(0, 48).map((file) => (
+                          <li key={file.path}>
+                            <span>{file.path}</span>
+                            <small>{formatBytes(file.size)}</small>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="muted">No files found yet. Register a valid local path or upload a source folder.</p>
+                    )}
+                  </div>
+
+                  <div className="runner-log-panel">
+                    <h3>Runner logs</h3>
+                    <pre className="runner-log">
+                      {(activeRuntime?.task?.logs?.length
+                        ? activeRuntime.task.logs
+                        : activeRuntime?.logs
+                      )?.join("\n") || "No logs yet."}
+                    </pre>
+                  </div>
+                </article>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -370,7 +986,7 @@ function AboutPage() {
     <section className="content-view">
       <div className="section-heading">
         <p className="eyebrow">About me</p>
-        <h1 id="page-title">I blend development, design, and practical problem-solving to build products people can actually use.</h1>
+        <h1 id="page-title">About SuadTech</h1>
         <p className="hero-text">
           I’m Suadik Husseini, a Ghana-based full-stack developer and designer focused on creating responsive web and mobile solutions, clear digital experiences, and dependable technical support for businesses, students, and growing brands.
         </p>
@@ -468,10 +1084,9 @@ function ContactPage() {
     <section className="contact-view">
       <div className="section-heading">
         <p className="eyebrow">Contact</p>
-        <h1 id="page-title">Have a project, document, design, or setup task? Let's make it concrete.</h1>
+        <h1 id="page-title">Contact SuadTech</h1>
         <p className="muted">
-          I am available for internship, junior developer, freelance, design, documentation,
-          and software installation opportunities.
+          Tell me about the website, app, or design you have in mind.
         </p>
       </div>
 
@@ -496,7 +1111,54 @@ function ContactPage() {
   );
 }
 
-function setHashPage(pageId) {
-  window.history.pushState(null, "", `#${pageId}`);
-  window.dispatchEvent(new HashChangeEvent("hashchange"));
+function createEmptyProjectForm() {
+  return {
+    title: "",
+    summary: "",
+    stack: "React, Node.js, Express, MongoDB",
+    projectType: "MERN",
+    codebaseUrl: "",
+    liveUrl: "",
+    localPath: "",
+    mongoUri: "",
+    ...projectTypeDefaults.MERN,
+  };
+}
+
+function shouldSkipProjectFile(relativePath) {
+  const normalizedPath = relativePath.replace(/\\/g, "/");
+  const blockedSegments = [".git", "node_modules", "dist", "build", ".next", ".expo", "coverage"];
+  const segments = normalizedPath.split("/");
+
+  if (segments.some((segment) => blockedSegments.includes(segment))) {
+    return true;
+  }
+
+  const filename = segments.at(-1) || "";
+  return filename === ".env" || filename.startsWith(".env.");
+}
+
+async function readFileAsBase64(file) {
+  const buffer = await file.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 0x8000;
+  let binary = "";
+
+  for (let index = 0; index < bytes.length; index += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(index, index + chunkSize));
+  }
+
+  return window.btoa(binary);
+}
+
+function formatBytes(bytes = 0) {
+  if (bytes < 1024) {
+    return `${bytes} B`;
+  }
+
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
+
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
